@@ -43,7 +43,7 @@
 
 // //     try {
 // //       // 1. Create Razorpay Order
-// //       const orderRes = await fetch("http://localhost:4000/api/create-order", {
+// //       const orderRes = await fetch(`${import.meta.env.VITE_API_URL}/api/create-order`, {
 // //         method: "POST",
 // //         headers: { "Content-Type": "application/json" },
 // //         body: JSON.stringify({ amount: currentService.price }),
@@ -60,7 +60,7 @@
 // //         order_id: order.id,
 // //         handler: async (response) => {
 // //           // 3. Verify Payment Signature
-// //           const verifyRes = await fetch("http://localhost:4000/api/verify-payment", {
+// //           const verifyRes = await fetch(`${import.meta.env.VITE_API_URL}/api/verify-payment`, {
 // //             method: "POST",
 // //             headers: { "Content-Type": "application/json" },
 // //             body: JSON.stringify(response),
@@ -69,7 +69,7 @@
 
 // //           if (verifyData.status === "success") {
 // //             // 4. Save to Database only if verified
-// //             const saveRes = await fetch("http://localhost:4000/api/services/book", {
+// //             const saveRes = await fetch(`${import.meta.env.VITE_API_URL}/api/services/book`, {
 // //               method: "POST",
 // //               headers: { "Content-Type": "application/json" },
 // //               body: JSON.stringify({
@@ -269,7 +269,7 @@
 //     if (!isSignedIn) { setShowLoginPopup(true); return; }
 
 //     try {
-//       const orderRes = await fetch("http://localhost:4000/api/create-order", {
+//       const orderRes = await fetch(`${import.meta.env.VITE_API_URL}/api/create-order`, {
 //         method: "POST",
 //         headers: { "Content-Type": "application/json" },
 //         body: JSON.stringify({ amount: currentService.price }),
@@ -284,7 +284,7 @@
 //         description: `Lab Test: ${title}`,
 //         order_id: order.id,
 //         handler: async (response) => {
-//           const verifyRes = await fetch("http://localhost:4000/api/verify-payment", {
+//           const verifyRes = await fetch(`${import.meta.env.VITE_API_URL}/api/verify-payment`, {
 //             method: "POST",
 //             headers: { "Content-Type": "application/json" },
 //             body: JSON.stringify(response),
@@ -293,7 +293,7 @@
 
 //           if (verifyData.status === "success") {
 //             // UPDATED: Sending data to the ServiceBooking schema endpoint
-//             const saveRes = await fetch("http://localhost:4000/api/service-bookings", {
+//             const saveRes = await fetch(`${import.meta.env.VITE_API_URL}/api/service-bookings`, {
 //               method: "POST",
 //               headers: { "Content-Type": "application/json" },
 //               body: JSON.stringify({
@@ -483,7 +483,7 @@ const ServiceBooking = () => {
   useEffect(() => {
     const fetchServiceDetails = async () => {
       try {
-        const res = await fetch("http://localhost:4000/api/admin/all-services");
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/all-services`);
         const data = await res.json();
         // Match the URL slug to the service name in DB
         const found = data.find(s => s.name.toLowerCase().replace(/\s+/g, '-') === serviceName);
@@ -508,7 +508,7 @@ const ServiceBooking = () => {
 
     try {
       // 1. Create Razorpay Order using price from DB
-      const orderRes = await fetch("http://localhost:4000/api/create-order", {
+      const orderRes = await fetch(`${import.meta.env.VITE_API_URL}/api/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: dbService?.price || 599 }),
@@ -524,7 +524,7 @@ const ServiceBooking = () => {
         order_id: order.id,
         handler: async (response) => {
           // 2. Verify Payment
-          const verifyRes = await fetch("http://localhost:4000/api/verify-payment", {
+          const verifyRes = await fetch(`${import.meta.env.VITE_API_URL}/api/verify-payment`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(response),
@@ -533,7 +533,7 @@ const ServiceBooking = () => {
 
           if (verifyData.status === "success") {
             // 3. Save to Database using your specific endpoint
-            const saveRes = await fetch("http://localhost:4000/api/services/book", {
+            const saveRes = await fetch(`${import.meta.env.VITE_API_URL}/api/services/book`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({

@@ -9,7 +9,7 @@
 
 //   const fetchAllAppointments = async () => {
 //     try {
-//       const res = await fetch("http://localhost:4000/api/admin/all-appointments");
+//       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/all-appointments`);
 //       const data = await res.json();
 //       setAppointments(data);
 //     } catch (err) {
@@ -153,7 +153,7 @@ const AdminAppointments = () => {
 
   const fetchAllAppointments = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/admin/all-appointments");
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/all-appointments`);
       const data = await res.json();
       setAppointments(data);
     } catch (err) { console.error("Fetch error:", err); }
@@ -164,7 +164,7 @@ const AdminAppointments = () => {
   // Backend Logic: Updates status to "Cancelled"
   const confirmCancellation = async () => {
     try {
-      const res = await fetch(`http://localhost:4000/api/appointments/${cancelModal.id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/appointments/${cancelModal.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "Cancelled" }),

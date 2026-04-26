@@ -104,7 +104,7 @@ const Services = () => {
     const fetchLiveServices = async () => {
       try {
         // This hits the route that returns data from the 'services' collection
-        const res = await fetch("http://localhost:4000/api/admin/all-services");
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/all-services`);
         const data = await res.json();
         
         // Filter to only show available services on the public page

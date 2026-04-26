@@ -7,13 +7,13 @@
 //   const [searchTerm, setSearchTerm] = useState("");
 
 //   useEffect(() => {
-//     fetch("http://localhost:4000/api/admin/stats")
+//     fetch(`${import.meta.env.VITE_API_URL}/api/admin/stats`)
 //       .then(res => res.json())
 //       .then(data => setStats(data));
 //   }, []);
 
 //   useEffect(() => {
-//     fetch("http://localhost:4000/api/admin/doctors-list")
+//     fetch(`${import.meta.env.VITE_API_URL}/api/admin/doctors-list`)
 //       .then((res) => res.json())
 //       .then((data) => setDoctors(data));
 //   }, []);
@@ -154,8 +154,8 @@ const AdminDashboard = () => {
     const loadDashboardData = async () => {
       try {
         const [statsRes, doctorsRes] = await Promise.all([
-          fetch("http://localhost:4000/api/admin/stats"),
-          fetch("http://localhost:4000/api/admin/doctors-list")
+          fetch(`${import.meta.env.VITE_API_URL}/api/admin/stats`),
+          fetch(`${import.meta.env.VITE_API_URL}/api/admin/doctors-list`)
         ]);
 
         const statsData = await statsRes.json();

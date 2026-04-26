@@ -32,9 +32,9 @@ const Appointments = () => {
     setLoading(true);
     try {
       const [aptRes, svcRes] = await Promise.all([
-        fetch(`http://localhost:4000/api/appointments/user/${user.id}`),
+        fetch(`${import.meta.env.VITE_API_URL}/api/appointments/user/${user.id}`),
         // UPDATED ENDPOINT to match consolidated server.js
-        fetch(`http://localhost:4000/api/services/user/${user.id}`) 
+        fetch(`${import.meta.env.VITE_API_URL}/api/services/user/${user.id}`) 
       ]);
       const aptData = await aptRes.json();
       const svcData = await svcRes.json();
@@ -77,7 +77,7 @@ const Appointments = () => {
 
   const saveChanges = async (id) => {
     try {
-      const response = await fetch(`http://localhost:4000/api/appointments/${id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editData),
@@ -92,7 +92,7 @@ const Appointments = () => {
 
   const saveServiceChanges = async (id) => {
     try {
-      const response = await fetch(`http://localhost:4000/api/services/${id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/services/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(serviceEditData),
@@ -117,8 +117,8 @@ const Appointments = () => {
     
     // logic to determine which endpoint to hit based on the modal state
     const endpoint = cancelModal.isService 
-      ? `http://localhost:4000/api/services/${cancelModal.id}` 
-      : `http://localhost:4000/api/appointments/${cancelModal.id}`;
+      ? `${import.meta.env.VITE_API_URL}/api/services/${cancelModal.id}` 
+      : `${import.meta.env.VITE_API_URL}/api/appointments/${cancelModal.id}`;
 
     try {
       const response = await fetch(endpoint, {

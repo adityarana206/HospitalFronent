@@ -19,7 +19,7 @@ const Doctors = () => {
     const fetchDoctors = async () => {
       try {
         // Ensure this URL is exactly as written, with no trailing colons
-        const response = await fetch("http://localhost:4000/api/doctors");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/doctors`);
         
         if (!response.ok) {
           throw new Error(`Server responded with status: ${response.status}`);

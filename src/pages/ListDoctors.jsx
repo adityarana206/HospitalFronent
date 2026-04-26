@@ -7,7 +7,7 @@
 // //   const [filter, setFilter] = useState("Available");
 
 // //   const fetchDoctors = async () => {
-// //     const res = await fetch("http://localhost:4000/api/admin/doctors-list");
+// //     const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/doctors-list`);
 // //     const data = await res.json();
 // //     setDoctors(data);
 // //   };
@@ -16,7 +16,7 @@
 
 // //   const handleDelete = async (id) => {
 // //     if (window.confirm("Are you sure you want to remove this doctor?")) {
-// //       const res = await fetch(`http://localhost:4000/api/doctors/${id}`, { method: "DELETE" });
+// //       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/doctors/${id}`, { method: "DELETE" });
 // //       if (res.ok) fetchDoctors();
 // //     }
 // //   };
@@ -145,7 +145,7 @@
 // const fetchDoctors = async () => {
 //   setLoading(true);
 //   try {
-//     const res = await fetch("http://localhost:4000/api/admin/doctors-list");
+//     const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/doctors-list`);
 //     const data = await res.json();
 //     console.log("Fetched Doctors Data:", data);
 //     setDoctors(data);
@@ -163,7 +163,7 @@
 //   const handleDelete = async (id) => {
 //     if (window.confirm("Are you sure you want to remove this doctor from the database?")) {
 //       try {
-//         const res = await fetch(`http://localhost:4000/api/doctors/${id}`, { method: "DELETE" });
+//         const res = await fetch(`${import.meta.env.VITE_API_URL}/api/doctors/${id}`, { method: "DELETE" });
 //         if (res.ok) fetchDoctors(); // Refresh list after deletion
 //       } catch (err) {
 //         alert("Delete failed. Check server connection.");
@@ -289,7 +289,7 @@ const ListDoctors = () => {
   const fetchDoctors = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:4000/api/admin/doctors-list");
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/doctors-list`);
       const data = await res.json();
       
       console.log("Fetched Doctors Data:", data); // Successfully appearing in your console

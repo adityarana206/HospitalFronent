@@ -7,7 +7,7 @@ const ServiceAppointments = () => {
   const [filterStatus, setFilterStatus] = useState("All");
 
   const fetchServiceApts = async () => {
-    const res = await fetch("http://localhost:4000/api/admin/service-appointments");
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/service-appointments`);
     const data = await res.json();
     setBookings(data);
   };

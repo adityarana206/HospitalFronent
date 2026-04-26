@@ -28,7 +28,7 @@
 //     data.append("slots", JSON.stringify(slots));
 //     if (imageFile) data.append("image", imageFile);
 
-//     const res = await fetch("http://localhost:4000/api/admin/add-service", {
+//     const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/add-service`, {
 //       method: "POST",
 //       body: data,
 //     });
@@ -222,7 +222,7 @@ const AddService = () => {
     data.append("slots", JSON.stringify(slots));
     if (imageFile) data.append("image", imageFile);
 
-    const res = await fetch("http://localhost:4000/api/admin/add-service", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/add-service`, {
       method: "POST",
       body: data,
     });
